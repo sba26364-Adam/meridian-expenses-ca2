@@ -6,10 +6,12 @@ on:
     branches:
       - main
       - ca2-security-pipeline
+      - demo/unauthenticated-claim
   pull_request:
     branches:
       - main
       - ca2-security-pipeline
+      - demo/unauthenticated-claim
 
 permissions:
   contents: read
