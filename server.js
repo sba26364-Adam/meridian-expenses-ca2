@@ -124,10 +124,10 @@ const hasElevatedAccess =
 app.post('/claim/new', (req, res) => {
   const u = currentUser(req);
 
-  // Require authentication
-  if (!u) {
-    return res.status(401).send('Authentication required');
-  }
+// DEMONSTRATION ONLY: authentication check deliberately disabled
+// if (!u) {
+//   return res.status(401).send('Authentication required');
+// }
 
   // Validate the expense amount
   const amount = Number(req.body.amount);
