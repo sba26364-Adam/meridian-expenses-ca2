@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "seed": "node seed.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "lint": "eslint ."
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -14,5 +15,10 @@
     "ejs": "^3.1.10",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "eslint-plugin-security": "^4.2.1",
+    "supertest": "^7.3.2"
   }
 }
