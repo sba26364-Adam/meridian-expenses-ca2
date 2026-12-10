@@ -40,6 +40,26 @@ jobs:
       - name: Run ESLint security checks
         run: npm run lint
 
+      - name: Install Semgrep
+        run: pipx install semgrep
+
+      - name: Run Semgrep security scan
+        run: |
+          semgrep scan \
+            --config p/security-audit \
+            --config p/secrets \
+            --json \
+            --output semgrep-report.json
+
+      - name: Upload Semgrep report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: semgrep-security-report
+          path: semgrep-report.json
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Run dependency vulnerability audit
         run: npm audit --omit=dev --audit-level=high
 
