@@ -46,7 +46,7 @@ jobs:
       - name: Run Semgrep security scan
         run: |
           semgrep scan \
-            --config p/security-audit \
+            --config auto \
             --config p/secrets \
             --json \
             --output semgrep-report.json
